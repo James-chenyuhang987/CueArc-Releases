@@ -1,6 +1,6 @@
 # 拍弧 CueArc · 下载中心
 
-用摄像头练指挥。可以先在浏览器里带领五个声部演奏一首圆舞曲，再下载桌面版制作和指挥自己的乐曲。
+用摄像头练指挥。打开[教学](https://james-chenyuhang987.github.io/CueArc/?page=teach)跟着手型练习，或在[网页版创作一首乐曲](https://james-chenyuhang987.github.io/CueArc/?page=file)，试听后直接指挥。桌面版还支持 AI 编曲、手机指挥与完整项目导出。
 
 **[直接体验网页版](https://james-chenyuhang987.github.io/CueArc/)** · [最新版](https://github.com/James-chenyuhang987/CueArc-Releases/releases/latest) · [所有版本](https://github.com/James-chenyuhang987/CueArc-Releases/releases) · [源码](https://github.com/James-chenyuhang987/CueArc)
 
@@ -19,7 +19,9 @@
 
 ## 版本与校验
 
-[v1.1.0 发布说明](versions/v1.1.0/README.md) · [校验文件](versions/v1.1.0/SHA256SUMS.txt) · [对应源码](https://github.com/James-chenyuhang987/CueArc/tree/v1.1.0)
+请查看左上角版本号。网页版和桌面版均为 v1.2.0。网页版作品保存在当前浏览器中，与桌面项目分开。
+
+[v1.2.0 发布说明](versions/v1.2.0/README.md) · [校验文件](versions/v1.2.0/SHA256SUMS.txt) · [对应源码](https://github.com/James-chenyuhang987/CueArc/tree/v1.2.0)
 
 在下载目录中计算启动包的 SHA-256，与对应版本的 `SHA256SUMS.txt` 中同名文件的值比较。
 
