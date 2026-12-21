@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Check source revision, verify both ZIPs and publish
+      - name: Check source revision, verify release files and publish
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -30,12 +30,24 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
           meta="versions/$TAG"
           test "$(gh api "repos/$SOURCE/commits/$TAG" --jq '.sha')" = "$(cat "$meta/source.txt")"
-          gh release download "$TAG" --repo "$SOURCE" --pattern 'CueArc-macOS.zip' --pattern 'CueArc-Windows.zip' --pattern SHA256SUMS.txt
+          mapfile -t files < <(awk '{print $2}' "$meta/SHA256SUMS.txt")
+          case "$TAG" in
+            v1.1.0|v1.2.0)
+              expected=(CueArc-macOS.zip CueArc-Windows.zip)
+              ;;
+            *)
+              expected=(CueArc-macOS-arm64.dmg CueArc-macOS-arm64.zip CueArc-macOS-x64.dmg CueArc-macOS-x64.zip CueArc-Windows-x64-Setup.exe)
+              ;;
+          esac
+          test "${files[*]}" = "${expected[*]}"
+          args=(--pattern SHA256SUMS.txt)
+          for file in "${files[@]}"; do args+=(--pattern "$file"); done
+          gh release download "$TAG" --repo "$SOURCE" "${args[@]}"
           cmp "$meta/SHA256SUMS.txt" SHA256SUMS.txt
-          sha256sum CueArc-macOS.zip CueArc-Windows.zip | cmp - SHA256SUMS.txt
+          sha256sum "${files[@]}" | cmp - SHA256SUMS.txt
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "$TAG already published"
             exit 0
           fi
           gh release create "$TAG" --verify-tag --title "拍弧 CueArc $TAG" --notes-file "$meta/README.md" \
-            CueArc-macOS.zip CueArc-Windows.zip SHA256SUMS.txt
+            "${files[@]}" SHA256SUMS.txt
