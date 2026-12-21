@@ -2,6 +2,12 @@ name: Publish verified CueArc packages
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: [release-version.txt]
+  workflow_dispatch:
+concurrency:
+  group: publish
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -20,11 +26,16 @@ jobs:
           SOURCE: James-chenyuhang987/CueArc
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == "branch" ]]; then TAG="$(cat release-version.txt)"; fi
           [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
           meta="versions/$TAG"
           test "$(gh api "repos/$SOURCE/commits/$TAG" --jq '.sha')" = "$(cat "$meta/source.txt")"
           gh release download "$TAG" --repo "$SOURCE" --pattern 'CueArc-macOS.zip' --pattern 'CueArc-Windows.zip' --pattern SHA256SUMS.txt
           cmp "$meta/SHA256SUMS.txt" SHA256SUMS.txt
           sha256sum CueArc-macOS.zip CueArc-Windows.zip | cmp - SHA256SUMS.txt
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$TAG already published"
+            exit 0
+          fi
           gh release create "$TAG" --verify-tag --title "拍弧 CueArc $TAG" --notes-file "$meta/README.md" \
             CueArc-macOS.zip CueArc-Windows.zip SHA256SUMS.txt
