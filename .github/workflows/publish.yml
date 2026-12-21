@@ -1,0 +1,30 @@
+name: Publish verified CueArc packages
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check source revision, verify both ZIPs and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          SOURCE: James-chenyuhang987/CueArc
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          meta="versions/$TAG"
+          test "$(gh api "repos/$SOURCE/commits/$TAG" --jq '.sha')" = "$(cat "$meta/source.txt")"
+          gh release download "$TAG" --repo "$SOURCE" --pattern 'CueArc-macOS.zip' --pattern 'CueArc-Windows.zip' --pattern SHA256SUMS.txt
+          cmp "$meta/SHA256SUMS.txt" SHA256SUMS.txt
+          sha256sum CueArc-macOS.zip CueArc-Windows.zip | cmp - SHA256SUMS.txt
+          gh release create "$TAG" --verify-tag --title "拍弧 CueArc $TAG" --notes-file "$meta/README.md" \
+            CueArc-macOS.zip CueArc-Windows.zip SHA256SUMS.txt

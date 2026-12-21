@@ -1,0 +1,2 @@
+dbec37799d4958888214da051f4aa0ce2036f9309c23371ecf3b993e3cc0a4ee  CueArc-macOS.zip
+1510ca779c549fb24c16c82da6c909a0e2504b3d83b574bc9d7e5fb0b230df50  CueArc-Windows.zip
