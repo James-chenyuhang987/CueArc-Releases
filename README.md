@@ -8,7 +8,9 @@
 
 ## 快速下载与使用
 
-**最新版 v1.3.0**
+**最新版 v1.3.1**
+
+修复了 Docker 等程序占用 3000 端口时的启动超时。升级后直接打开 CueArc，应用会自动选择空闲端口。若手动设置过 `PORT`，可在 `config.env` 内将该行注释掉，恢复自动选择。
 
 | 适用电脑 | 下载文件 | 安装与启动 |
 | --- | --- | --- |
@@ -57,7 +59,7 @@ macOS 应用目前使用临时代码签名，尚未通过 Apple 公证；Windows
 
 ## 版本与校验
 
-[v1.3.0 发布说明](versions/v1.3.0/README.md) · [SHA-256 校验文件](versions/v1.3.0/SHA256SUMS.txt) · [对应源码](https://github.com/James-chenyuhang987/CueArc/tree/v1.3.0)
+[v1.3.1 发布说明](versions/v1.3.1/README.md) · [SHA-256 校验文件](versions/v1.3.1/SHA256SUMS.txt) · [对应源码](https://github.com/James-chenyuhang987/CueArc/tree/v1.3.1)
 
 在下载目录计算安装包的 SHA-256，与对应版本的 `SHA256SUMS.txt` 中同名文件的值比较。
 
